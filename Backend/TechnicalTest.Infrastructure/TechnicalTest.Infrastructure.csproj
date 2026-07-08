@@ -16,6 +16,7 @@
 
   <ItemGroup>
     <ProjectReference Include="..\TechnicalTest.Domain\TechnicalTest.Domain.csproj" />
+    <ProjectReference Include="..\TechnicalTest.Application\TechnicalTest.Application.csproj" />
   </ItemGroup>
 
 </Project>

@@ -1,11 +1,14 @@
 ﻿using Microsoft.EntityFrameworkCore;
 using TechnicalTest.Domain;
+using TechnicalTest.Application.Common.Interfaces; // 1. Agregar este using
 
 namespace TechnicalTest.Infrastructure.Persistence;
 
-public class ApplicationDbContext : DbContext
+// 2. Agregar ", IApplicationDbContext" a la herencia
+public class ApplicationDbContext : DbContext, IApplicationDbContext
 {
-    public ApplicationDbContext(DbContextOptions<ApplicationDbContext> options) : base(options)
+    public ApplicationDbContext(DbContextOptions<ApplicationDbContext> options) 
+        : base(options)
     {
     }
 
