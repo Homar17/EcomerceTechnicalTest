@@ -5,13 +5,22 @@ services:
     image: postgres:16-alpine
     container_name: ecommerce_db
     environment:
-      POSTGRES_USER: ecommerce_admin
-      POSTGRES_PASSWORD: PasswordTest!
+      POSTGRES_USER: ${DB_USER}
+      POSTGRES_PASSWORD: ${DB_PASSWORD}
       POSTGRES_DB: ecommerce_prod
     ports:
       - "5433:5432"
     volumes:
       - pgdata:/var/lib/postgresql/data
+
+  api:
+    build: ./backend
+    depends_on:
+      - db
+    environment:
+      ConnectionStrings__DefaultConnection: "Host=db;Port=5432;Database=ecommerce_prod;Username=${DB_USER};Password=${DB_PASSWORD}"
+    ports:
+      - "5000:80"
 
 volumes:
   pgdata:
