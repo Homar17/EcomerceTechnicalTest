@@ -1,6 +1,7 @@
 using MediatR;
 using Microsoft.AspNetCore.Mvc;
 using TechnicalTest.Application.Orders.Commands.CreateOrder;
+using TechnicalTest.Application.Orders.Queries.GetOrderById;
 
 namespace TechnicalTest.WebApi.Controllers;
 
@@ -20,15 +21,23 @@ public class OrdersController : ControllerBase
     [ProducesResponseType(StatusCodes.Status400BadRequest)]
     public async Task<IActionResult> CreateOrder([FromBody] CreateOrderCommand command)
     {
-        try
+        var orderId = await _mediator.Send(command);
+        
+        return Created($"/api/v1/orders/{orderId}", new { Message = "Orden procesada exitosamente", OrderId = orderId });
+    }
+    
+    [HttpGet("{id}")]
+    [ProducesResponseType(StatusCodes.Status200OK)]
+    [ProducesResponseType(StatusCodes.Status404NotFound)]
+    public async Task<IActionResult> GetOrder(int id)
+    {
+        var result = await _mediator.Send(new GetOrderByIdQuery(id));
+        
+        if (result == null)
         {
-            var orderId = await _mediator.Send(command);
-            
-            return Created($"/api/v1/orders/{orderId}", new { Message = "Orden procesada exitosamente", OrderId = orderId });
+            return NotFound(new { Error = "La orden especificada no existe." });
         }
-        catch (Exception ex)
-        {
-            return BadRequest(new { Error = ex.Message });
-        }
+
+        return Ok(result);
     }
 }
